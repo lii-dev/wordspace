@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>词间 · 真题词汇学习</title><meta name="theme-color" content="#1c503e">
+<style>
+:root{--paper:#f8f7f2;--white:#fff;--ink:#202720;--muted:#8a9087;--line:#e8e8df;--green:#244d3b;--lime:#c8e68a;--soft:#edf2e8;--orange:#ef8b60;--shadow:0 12px 38px #22301b0b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Aptos","Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:244px 1fr}.sidebar{border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;background:#fbfaf6}.brand{font-family:Georgia,serif;font-size:25px;font-weight:bold;letter-spacing:-1px;padding:2px 10px 36px}.brand span{color:#70965b}.brand small{display:block;font:11px Inter,sans-serif;letter-spacing:1.4px;color:var(--muted);margin-top:4px}.nav-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#a0a49a;padding:0 12px;margin:8px 0}.nav{display:grid;gap:5px}.nav button{border:0;text-align:left;background:transparent;color:#626a61;padding:12px;border-radius:10px;font-size:14px;display:flex;align-items:center;gap:12px}.nav button.active{background:#eaf0e5;color:var(--green);font-weight:650}.ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:18px 10px 0;color:#858b82;font-size:12px;line-height:1.7}.side-bottom strong{color:var(--green)}main{min-width:0;padding:36px clamp(20px,5vw,72px) 70px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.crumb{font-size:12px;color:var(--muted)}.avatar{width:36px;height:36px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:bold;color:var(--green)}h1{font:500 clamp(30px,4vw,43px)/1.14 Georgia,serif;letter-spacing:-1.4px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px}.page{display:none}.page.active{display:block}.hero{border-radius:18px;background:var(--green);color:#fff;padding:27px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin:28px 0 24px;overflow:hidden;position:relative}.hero:after{content:"Aa";font:italic 115px Georgia;color:#ffffff0d;position:absolute;right:24%;top:-30px}.hero h2{font:22px Georgia;margin:0 0 8px}.hero p{margin:0;color:#d0ddd2;font-size:13px}.hero button,.primary{border:0;border-radius:9px;background:var(--lime);padding:12px 18px;color:#203627;font-weight:700;position:relative;z-index:1}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 30px}.stat,.card{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:var(--shadow)}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font:29px Georgia;margin:8px 0 3px}.stat small{font-size:11px;color:#91a18b}.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.section-head h2{font:20px Georgia;margin:0}.text-button{border:0;background:none;color:var(--green);font-size:13px;font-weight:650}.two{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}.card-title{font-weight:650;font-size:14px;margin-bottom:16px}.progress-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:12px 0 7px}.bar{height:7px;background:#eef0e9;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#90b66c;border-radius:8px}.word-mini{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:13px}.word-mini span:last-child{color:var(--muted)}.upload{border:1.5px dashed #cbd2c3;background:#fff;border-radius:14px;text-align:center;padding:42px 20px;margin:25px 0}.upload .upicon{font-size:30px;color:#71935f}.upload h3{font:20px Georgia;margin:12px 0 7px}.upload p{font-size:13px;color:var(--muted);margin:0 0 20px}.upload button,.secondary{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 15px;color:var(--green);font-weight:650}.upload input{display:none}.reader-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;margin-top:22px}.paper{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,4vw,42px);font:16px/2 Georgia,serif;white-space:pre-wrap;min-height:430px;box-shadow:var(--shadow)}.paper .word{cursor:pointer;border-radius:4px;padding:1px 2px}.paper .word:hover{background:#f0f4e8}.paper .word.saved{background:#dcebc8;border-bottom:2px solid #87a965}.reader-side{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;height:fit-content}.reader-side h3{font:19px Georgia;margin:0 0 6px}.reader-side p{font-size:12px;color:var(--muted);line-height:1.6}.word-list{margin-top:14px}.empty{font-size:12px;color:#9a9f96;line-height:1.7}.word-card{padding:11px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between}.word-card b{font:17px Georgia}.word-card button{border:0;background:none;color:#9da196}.dict{position:fixed;z-index:3;background:white;border:1px solid var(--line);box-shadow:0 10px 35px #0002;border-radius:12px;padding:16px;width:260px}.dict input,.dict textarea,.search{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin:7px 0;outline-color:#8eaf71}.dict-actions{display:flex;gap:8px;margin-top:8px}.dict-actions button{flex:1}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.search{max-width:310px;margin:0}.table{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.table-head,.table-row{display:grid;grid-template-columns:1.3fr 1.6fr .8fr .7fr;gap:10px;padding:14px 18px;align-items:center}.table-head{background:#f3f4ef;font-size:11px;color:var(--muted);font-weight:700}.table-row{border-top:1px solid var(--line);font-size:13px}.table-row b{font:18px Georgia}.pill{background:#edf3e8;color:#5b7847;border-radius:20px;padding:5px 9px;font-size:11px;width:max-content}.review-box{max-width:650px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(24px,6vw,54px);text-align:center;box-shadow:var(--shadow)}.review-box .eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--muted)}.review-box .bigword{font:clamp(38px,7vw,58px) Georgia;margin:22px 0 8px}.review-box .phonetic{color:#98a08f;font-size:14px}.answer{font:20px Georgia;margin:18px}.review-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}.review-actions button{min-width:115px}.quiz-options{display:grid;gap:9px;max-width:380px;margin:20px auto}.quiz-options button{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px}.quiz-options button:hover{background:#f0f4e8}.notice{font-size:12px;color:var(--muted);margin:12px 0}.modal-overlay{position:fixed;inset:0;background:#10181077;display:grid;place-items:center;padding:20px;z-index:10}.modal{width:min(470px,100%);background:#fff;border-radius:15px;padding:24px}.modal h2{font:24px Georgia;margin:0 0 14px}.modal input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;margin:7px 0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}@media(max-width:900px){.app{grid-template-columns:70px 1fr}.sidebar{padding:22px 10px}.brand{font-size:0;padding:4px 10px 36px}.brand:first-letter{font-size:25px}.brand small,.nav-label,.nav button .label,.side-bottom{display:none}.nav button{justify-content:center;padding:12px}.two{grid-template-columns:1fr}.reader-layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){main{padding:22px 15px 50px}.hero{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.table-head,.table-row{grid-template-columns:1fr 1.3fr .65fr;padding:12px}.table-head span:last-child,.table-row .date{display:none}.paper{font-size:14px}.top{margin-bottom:25px}}
+
+[hidden]{display:none!important}
+#reader{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;background:#f6f6ef;color:#213a30;overflow:hidden}
+body.reading{overflow:hidden}
+.readingBar,.readingTools,#readerTabs,#readerInfo,.heads{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.readingBar{padding:14px clamp(15px,3vw,60px);background:#fffffc;border-bottom:1px solid #dfe4da;gap:18px}
+.readingBar strong{max-width:32vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.readingTools{margin-left:auto}
+.plain,#readerTabs button{font-size:14px;color:#345844;background:transparent;border:0;border-radius:8px;padding:9px 13px;font-weight:600}
+.plain:hover,.plain[aria-pressed=true]{background:#e5efdc}
+#readerTabs{gap:2px;padding:4px;background:#eff2eb;border-radius:10px}
+#readerTabs button.selected{color:white;background:#254e3c}
+.readingBar .primary{padding:10px 16px}
+#readingScroll{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-color:#c0ccbb transparent}
+#spread{width:min(940px,96%);margin:0 auto;padding:24px 20px 24vh}
+.bilingual #spread{width:min(1460px,98%)}
+#readerInfo,#readerTip{font-size:13px;line-height:1.65;color:#647669}
+#readerInfo button{padding:0;font-size:13px}
+#readerTip{margin:4px 0 22px}
+#paper,.heads{background:#fffefa;border:1px solid #e3e6dc;padding:0 4%;overflow-wrap:anywhere}
+.heads{border-radius:16px 16px 0 0;padding-block:16px;font-size:13px;font-weight:600;color:#55705c;background:#f0f3e8}
+#paper{border-top:0;border-radius:0 0 16px 16px;padding-block:16px;box-shadow:0 8px 28px #1a371406}
+.pair,.heads{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.pair{font:20px/1.95 Georgia,'Times New Roman',serif;white-space:pre-wrap;color:#252e28}
+.pair>div{padding:12px 0}
+.pair:first-child .en{font-weight:600}
+.bilingual .pair,.bilingual .heads{grid-template-columns:54% 46%}
+.zh{display:none}
+.bilingual .zh{display:block;border-left:1px solid #dfe6d9;padding-left:clamp(14px,3vw,48px)}
+.bilingual .en{padding-right:clamp(14px,3vw,48px)}
+.pair .zh{font:16px/2 'Microsoft YaHei',sans-serif;color:#475d52}
+.bilingual .pair+.pair{border-top:1px solid #edece5}
+.en .word{cursor:pointer;border-radius:3px}
+.en .match{text-decoration:underline #d2a44f 1.5px;text-underline-offset:5px}
+.en .word:hover,.en .chosen{background:#ffedb9}
+.en .saved{background:#deedc8}
+.en::selection,.en .word::selection{background:#c9dbac}
+#readProgress{height:3px;width:0;background:#79a35a}
+#selectionButton{position:absolute;bottom:22px;left:50%;transform:translateX(-50%)}
+.dict{width:min(398px,96vw);max-height:calc(100dvh - 24px);padding:21px;overflow:auto;color:#26382e;overflow-wrap:anywhere;box-shadow:0 14px 60px #14342029}
+.dict .term{font:bold 26px/1.2 Georgia;margin:8px 0}
+.dict .senses,.senses{white-space:pre-line;font:15px/1.7 'Microsoft YaHei',sans-serif}
+.dict .kicker{color:#6b7f71;font-size:12px}
+.dict .switchTerm{background:#f2f5ed;border:0;color:#45654a;border-radius:8px;padding:8px 10px;margin:5px 6px 7px 0}
+.dict .close{float:right;font-size:22px;line-height:1;padding:1px 6px}
+.dict textarea{resize:vertical;min-height:76px;font-size:14px}
+.dict summary{font-size:13px;color:#52755b;cursor:pointer;margin:14px 0}
+.evidence{background:#f7f3e4;border-radius:10px;padding:12px;margin:12px 0;text-align:left;font:14px/1.7 'Microsoft YaHei',sans-serif}
+.evidence a{color:#765318;font-size:12px}
+.evidence q{display:block;font:italic 17px/1.5 Georgia}
+.word-mini,.table-row{overflow-wrap:anywhere;gap:12px}
+.word-mini span{max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table-row b{cursor:pointer;color:#285a42}
+.table-row span:nth-child(2){white-space:pre-line;line-height:1.65}
+.review-box .bigword{overflow-wrap:anywhere}
+#fileStatus{color:#315e46;font-size:14px}
+#fileStatus.error{color:#a13226}
+.upload.drag{background:#e6f0de;border-color:#244d3b}
+@media(max-width:820px){
+ .readingBar{gap:6px;padding:10px}.readingBar strong{max-width:65vw}.readingTools{gap:3px}.readingBar button,#readerTabs button,.readingBar .primary{font-size:12px;padding:8px}
+ #spread{padding:13px 3px 100px}.pair{font-size:18px}.pair .zh{font-size:14px}
+ .bilingual .pair{grid-template-columns:1fr}.bilingual .pair .zh{padding:0 0 14px;border:0;color:#58705b}.bilingual .en{padding-right:0}.bilingual .heads{grid-template-columns:1fr 1fr}
+ #readerInfo,#readerTip{font-size:12px}.dict{max-height:76dvh}
+}
+
+#readingFrame{flex:1;display:flex;min-height:0;position:relative}
+#contents,#dismissContents{display:none}
+.withContents #contents{display:flex;flex-direction:column;width:238px;background:#fafbf6;border-right:1px solid #dce4d7;min-height:0}
+#contents h3{margin:24px 22px 14px;font-size:15px}
+#outline{position:relative;overflow:auto;padding:0 12px 28px;scrollbar-width:thin}
+.tocItem{width:100%;border:0;background:none;text-align:left;color:#567062;font-size:13px;line-height:1.5;border-radius:7px;padding:8px 12px;display:block;overflow-wrap:anywhere}
+.tocItem.major,.tocItem.title{font-weight:700;color:#193e30;border-top:1px solid #e2e7dd;margin-top:6px;padding-top:13px}
+.tocItem.section{padding-left:20px;font-weight:600}
+.tocItem.passage,.tocItem.body,.tocItem.directions{padding-left:29px}
+.tocItem.question{padding-left:40px}
+.tocItem:hover{background:#eef1e8}
+.tocItem[aria-current]{background:#e1edd5;color:#244d3b;font-weight:700}
+#paper{border:0;padding:0;background:none;box-shadow:none}
+.heads{border-radius:12px;margin-bottom:14px}
+.readingBlock{background:#fffefa;border:1px solid #e0e5da;border-radius:14px;margin:0 0 16px;padding:14px 5%;box-shadow:0 3px 8px #30451703;overflow-wrap:anywhere}
+.pair.body{position:relative;font-weight:400}
+.pair.body:before{content:attr(data-paragraph);position:absolute;left:-4.6%;top:23px;font:12px Georgia;color:#919e8d}
+.pair.body .en{font-weight:400}
+.pair.major .en,.pair.title .en{font:600 26px/1.4 Georgia,'Microsoft YaHei',serif;color:#234737}
+.majorBlock,.titleBlock{background:#eaf1e0;border-color:#d7e4cb}
+.pair.section .en{font:bold 20px/1.5 Georgia,serif;color:#3d614c}
+.sectionBlock{border-left:4px solid #7a9d66}
+.pair.passage .en{font:bold 23px/1.45 Georgia,serif;color:#264d3d}
+.pair.passage,.pair.section{border-bottom:1px solid #e1e7dc}
+.pair.directions .en{font:italic 17px/1.65 Georgia,serif;color:#647467}
+.pair.question .en{font:bold 19px/1.6 Georgia,serif}
+.pair.option .en{font:17px/1.55 Georgia,serif;padding:6px 10px}
+.pair.option:hover{background:#f4f6ef}
+#reviewCard.writing{max-width:780px;padding:22px clamp(14px,3vw,36px);margin-top:18px}
+.writeTop,.inkTools,.writeModes{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.writeTop{color:#55725f;font-size:14px}
+.writePrompt{white-space:pre-line;font:600 18px/1.7 'Microsoft YaHei',sans-serif;margin:22px auto;max-height:25vh;overflow:auto}
+.writeModes{background:#eff3ea;padding:4px;border-radius:10px;width:max-content;margin:0 auto 18px}
+.writeModes button{font-weight:600;border:0;color:#44634e;border-radius:7px;background:transparent;padding:8px 18px}
+.writeModes button[aria-pressed=true]{background:#244d3b;color:white}
+#spelling{width:100%;text-align:center;font:26px/1.4 Georgia,serif;border:1px solid #ccd8c7;border-radius:10px;background:#fcfcf7;padding:18px;outline-color:#64925f}
+#spelling::placeholder{font:15px 'Microsoft YaHei',sans-serif;color:#85927d}
+#ink{display:block;touch-action:none;cursor:crosshair;width:100%;height:clamp(142px,24vh,230px);border-radius:12px;outline:1px solid #d7e1d0;background:repeating-linear-gradient(#fdfdf9 0 41px,#d9e3d4 41px 42px)}
+#inkArea.locked{pointer-events:none}
+.inkTools{justify-content:flex-end;margin-top:5px}
+.locked .inkTools{display:none}
+#writeFeedback strong{font:32px Georgia;overflow-wrap:anywhere;color:#254f39}
+#writeFeedback p{font:italic 17px/1.5 Georgia;color:#4c6354}
+.resultLabel{color:#647d61;font-size:14px;margin-top:18px}
+.senseRow{display:grid;grid-template-columns:64px 1fr;gap:9px;align-items:start;font-size:14px;padding:7px 0;border-bottom:1px solid #eef0ea}
+.senseRow b{font-size:12px;background:#edf3e7;color:#345a45;padding:2px 4px;text-align:center;border-radius:5px}
+.senseRow small{display:block;color:#708472;font-size:11px;margin:2px 0}
+.dict .keepBar{position:sticky;bottom:-21px;background:white;padding:10px 0 16px}
+@media(max-width:960px){
+.withContents #contents{position:absolute;inset:0 auto 0 0;z-index:2;width:min(290px,82vw)}
+.withContents #dismissContents{display:block;position:absolute;inset:0;background:#13281f44;border:0;z-index:1}
+.readingBlock{padding:10px 6%}.pair.body:before{left:-5%;font-size:10px}
+.readingBar strong{max-width:42vw}.pair.major .en,.pair.title .en{font-size:22px}
+}
+.recentBar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 6px}
+.recentBar b{font-size:14px;margin-right:auto}
+.recentBar select{border:1px solid #d6dfd2;border-radius:7px;background:white;color:#254d39;padding:5px;font:13px inherit}
+.recentPanel{text-align:left;margin:14px 0}
+.recentList small,.recentList a{color:#50725e;font-size:12px}
+.recentList article{border-top:1px solid #e2e6dd;padding:10px 0;margin-top:6px}
+.recentList article p{font:17px/1.5 Georgia,serif;margin:4px 0;overflow-wrap:anywhere;color:#263c32}
+.recentList mark{background:#e2efbe;color:#204630;font-weight:bold}
+.recentList strong{font-size:13px;color:#855c1d}
+#archive .card{margin-top:20px}
+#archive .recentList article p{font-size:19px}
+#archive .recentBar select{padding:9px}
+#archive .sub{line-height:1.7}
+#archiveSearch{max-width:100%;padding:13px}
+#archive .recentList article{padding:16px 0}
+#archive .recentBar{margin:18px 0}
+#archive .recentBar b{font-size:17px}
+#archive .nextExamples{display:block;margin:10px auto}
+#archive .nextExamples[hidden]{display:none}
+.recentList article{padding:17px 0 12px;border-top:1px solid #dae2d7}
+.examStamp,.pastExample>b{font:600 13px/1.5 "Microsoft YaHei",sans-serif;color:#476153}
+.recentList article p,.dict .recentList article p,#writeFeedback .recentList article p{margin:8px 0 12px;font:18px/1.55 Georgia,serif;color:#24342b}
+.recentList mark{border-bottom:2px solid #84a953;border-radius:3px;background:#e4f0c7;padding:1px 2px}
+.meaningBlock{display:grid;gap:4px;background:#eff3ec;border-left:4px solid #7f967a;padding:11px 15px;border-radius:4px 10px 10px 4px;margin:9px 0;overflow-wrap:anywhere;text-align:left}
+.meaningBlock.contextual{background:#e1f1df;border-color:#2e744e}
+.meaningHead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.meaningHead span{font:600 12px/1.6 "Microsoft YaHei",sans-serif;letter-spacing:.4px;background:#4a6050;border-radius:5px;color:#fff;padding:1px 7px}
+.contextual .meaningHead span{background:#216043}
+.meaningHead b{font:700 18px/1.3 Georgia,serif;color:#234a35}
+.meaningText{display:block;font:600 16px/1.6 "Microsoft YaHei",sans-serif;color:#153721}
+.contextual .meaningText{font-size:18px}
+.recentList summary,.dict .recentList summary,.dict .exampleSource summary,.exampleSource summary{cursor:pointer;color:#385845;font:500 13px/1.7 "Microsoft YaHei",sans-serif;margin:6px 0;width:fit-content}
+.exampleSource[open]{padding:4px 10px 12px;border-radius:9px;background:#f7f8f5}
+.originalQuote{font:17px/1.55 Georgia,serif;overflow-wrap:anywhere;color:#22362c}
+.sourceInfo{font-size:13px;color:#566459;margin:7px 0}
+.exampleSource a,.recentList .exampleSource a{font-size:13px;text-underline-offset:3px;color:#265d49}
+#archive .recentList article{padding:19px 0}
+#archive .recentList article p{margin:9px 0 12px}
+#archive .meaningText{font-size:17px}
+#archive .contextual .meaningText{font-size:19px}
+.pastExample q{margin-top:8px}
+@media(max-width:520px){.meaningBlock{padding:10px}.recentBar select{max-width:45%}.recentBar b{width:100%}#archive .card{padding:14px}}
+main{margin:0 auto;padding-top:24px}.top{margin-bottom:24px}.avatar{display:none}
+#home h1{font-size:34px}.hero{margin:20px 0}.hero:after{display:none}
+.sidebar{height:100dvh;position:sticky;top:0}.side-bottom{display:none}
+.stat small,.sub,.notice,.empty,.crumb,.stat label,.progress-row{color:#637169}
+.stat strong{color:#244d3b}.stat{padding:16px 18px}.stats{margin-bottom:18px}
+#recentWords{display:flex;gap:8px;justify-content:space-between;text-align:center}
+#recentWords div{flex:1;font-size:12px}#recentWords span{display:flex;align-items:end;height:56px;margin:6px auto;background:#eff3e9;width:65%;border-radius:5px;overflow:hidden}
+#recentWords i{width:100%;background:#75a05e}
+.paperRow{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:12px 0;flex-wrap:wrap}
+.paperMeta{flex:1;min-width:min(100%,220px);overflow-wrap:anywhere}
+.paperMeta .notice{margin:8px 0}.paperMeta .bar{max-width:340px;height:5px}
+#reviewStart{max-width:740px;padding:32px 24px}
+#scopes{justify-content:center;margin-bottom:18px}
+#scopes button,#paperScope{padding:10px 14px;font:inherit;font-size:14px;border-radius:9px;border:1px solid var(--line);background:white;color:#345844;max-width:100%}
+#scopes button[aria-pressed=true]{background:#244d3b;color:#fff}
+#reviewCount{font-size:14px}button:disabled{opacity:.48;cursor:default}
+#reviewCard .evidence,#reviewCard .recentPanel{font-size:14px}
+#reviewCard .bigword{font-size:42px}
+#reviewCard .review-actions{position:relative}
+#readerOverlay:empty{display:none}
+#readerOverlay{width:clamp(315px,30vw,420px);background:white;overflow:hidden;border-left:1px solid var(--line)}
+#readerOverlay .dict{position:static;width:100%;height:100%;max-height:100%;border:0;border-radius:0;box-shadow:none}
+#readingScroll{min-width:0}
+#readerOverlay .keepBar{bottom:-21px}
+#reader:has(.dict) .withContents{min-width:0}
+.dict .snippet{font:italic 16px/1.55 Georgia;color:#405d4c;border-left:3px solid #a6c982;padding-left:10px}
+.dict .say{font-size:13px}
+.dict .shortGloss{font-size:15px;line-height:1.65;white-space:pre-line;margin:11px 0}
+.dict .senses{line-height:1.5}
+.table-row span:nth-child(2){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
+.table-row b{overflow-wrap:anywhere}.table-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) .8fr .7fr}
+#storageWarning{position:fixed;z-index:100;bottom:12px;left:5%;right:5%;background:#fff1d5;padding:12px;color:#78421a}
+#reader .pair.body .en{font-size:var(--readingSize,20px);line-height:var(--leading,1.9)}
+#reader.warm,#reader.warm .readingBlock,#reader.warm .readingBar{background:#f6ecd3}
+#reader.night{filter:invert(.9) hue-rotate(180deg)}
+#fontSettings{position:relative}
+#fontSettings summary{cursor:pointer;list-style:none;font-size:14px;padding:8px}
+#fontSettings div{position:absolute;right:0;top:100%;width:210px;z-index:6;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+#fontSettings label{display:block;margin:8px 0;font-size:14px}
+#fontSettings input{width:100%}
+#reader .word.saved{background:#e6efc8}
+#reader .word.mastered{background:#c7eddb}
+#reader .word.mistake{background:#ffdad0}
+@media(max-width:1100px){#reader:has(.dict) #contents{display:none}.readingBar{gap:6px}.readingBar strong{max-width:22vw}}
+@media(max-width:900px){
+.app{display:block}.sidebar{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;z-index:2;padding:6px 0 calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.brand{display:none}.nav{display:flex;gap:0}.nav button{width:16.66%;flex-direction:column;padding:6px 0;gap:3px;border-radius:8px}
+.nav button .label{display:block;font-size:11px}
+main{padding:22px 16px 105px}.top{margin-bottom:16px}
+#readerOverlay{position:absolute;bottom:0;left:0;width:100%;z-index:4;max-height:54dvh;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px #1d362629}
+#readerOverlay .dict{max-height:54dvh;padding:16px}
+#readerOverlay .keepBar{bottom:-16px}
+.readingBar strong{max-width:40vw}
+.dict{z-index:7}
+#reviewCard{padding:18px 14px}
+}
+@media(max-width:560px){
+.table-row,.table-head{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 58px;padding:12px 9px}
+#words .section-head{flex-wrap:wrap;gap:10px}
+#home h1{font-size:28px}.hero{padding:20px}.stat{padding:13px}.stat small{font-size:10px}
+#reviewStart{padding:20px 10px}#scopes{gap:4px}#scopes button{padding:9px 7px}
+.readingTools{gap:3px}#fontSettings div{right:-110px}
+}
+body{--paper:#f6f7f2;--green:#1c503e;--lime:#cfeda5;--soft:#e6efdd;--muted:#596d61;font-family:Inter,"Microsoft YaHei",sans-serif}
+body[data-skin=blue]{--green:#184f74;--lime:#b5e4fa;--paper:#f2f7fb;--soft:#dfedf9}
+body[data-skin=pink]{--green:#793b55;--lime:#fbd1dc;--paper:#fbf5f6;--soft:#fbe8ee}
+body[data-skin=gold]{--green:#644224;--lime:#ffdf96;--paper:#faf6ed;--soft:#faebcf}
+.nav button.active,#recents button{background:var(--soft);color:var(--green)}
+main{max-width:1230px;padding-top:25px}
+.sidebar{background:#fffefb}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 9px 38px;color:var(--green);font:700 22px "Microsoft YaHei"}
+.brand img{width:42px;border-radius:13px}
+.brand small{letter-spacing:1.9px;font:500 10px Inter;color:#658172}
+.top{margin-bottom:25px}.top .crumb{color:#50695b}
+.topActions{display:flex;align-items:center;gap:8px}
+#wallet{background:#fff3d5;color:#694815;border:1px solid #eddcad;border-radius:25px;padding:8px 13px;font-size:14px;font-weight:600}
+#installHelp{font-size:14px;padding:15px 19px;background:white;border-radius:14px;line-height:1.8;margin-bottom:16px}
+.lookupBox{margin:19px 0 24px}
+#findForm{display:flex;border:1px solid #cedacb;background:white;box-shadow:0 4px 14px #31462608;border-radius:16px;gap:10px;padding:7px}
+#findForm:focus-within{outline:2px solid var(--green)}
+#query{flex:1;min-width:0;padding:0 14px;border:0;outline:none;font-size:17px;background:transparent}
+#findForm button{background:var(--green);color:white;border-radius:11px;padding:14px 24px}
+#recents,.quick,#chips,#themes{display:flex;flex-wrap:wrap;gap:8px}
+#recents:not(:empty){padding-top:12px}
+#recents button,#chips button,#themes button{border:0;border-radius:9px;padding:8px 13px;font-size:14px;max-width:100%;overflow-wrap:anywhere}
+#recents .clearQuery{background:none;font-size:12px}
+.quick{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick button{padding:14px 7px;background:white;border-radius:13px;border:1px solid #e0e6dc;font-size:15px;color:var(--green);font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px}
+.quick button:hover,#themes button:hover{background:var(--soft)}
+.quick img{width:24px;height:24px}
+#scan{background:#fffefb;border-radius:15px;padding:16px 22px;margin-top:16px;border:1px solid var(--line);scroll-margin-top:12px}
+#scan .section-head{margin:4px 0 12px}
+.scanHelp,#scanStatus,#offlineState,#backupStatus{font-size:13px;color:#526a59;line-height:1.6}
+#photo{max-width:100%;max-height:52vh;display:block;margin:12px auto 18px;cursor:crosshair;touch-action:none;outline:1px solid #d2d8ce}
+#correct{min-height:120px;max-width:none;display:block;margin:10px 0;font-size:17px;line-height:1.6}
+#chips{max-height:215px;overflow:auto;margin:12px 0}
+#chips button[aria-pressed=true]{background:var(--green);color:white}
+#feedback{position:fixed;bottom:94px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;z-index:35;padding:12px 20px;background:#18372b;color:white;border-radius:12px;pointer-events:none}
+#rewards{border:0;border-radius:20px;max-width:min(530px,94vw);width:100%;color:var(--ink);padding:24px}
+#rewards::backdrop{background:#0c261d66}
+#rewards h2{font-size:22px;margin:0}
+#rewards p,#ledger{font-size:13px;color:#51665b;line-height:1.8}
+#rewards h3{font-size:16px;margin-top:22px}
+#medals{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+#medals div{font-size:13px;background:#f5f5f1;padding:11px;border-radius:10px;color:#526255}
+#medals .unlocked{background:#fdf0ce;color:#734516}
+.nav button{min-height:46px}
+#finishReading{display:block;margin:25px auto 0}
+#overlay .dict{max-height:min(75dvh,630px)}
+#home .stats small{display:none}
+#home h1{letter-spacing:0;font-size:30px}
+#home .stat strong{color:var(--green)}
+#home .section-head{gap:8px;flex-wrap:wrap}
+#home .section-head h2{margin-right:auto}
+#recentWords div{min-width:0}
+#offlineState{padding:12px 0 0}
+@media(max-width:900px){
+.brand{display:none}.top{margin-bottom:16px}.top .crumb{font-weight:700;font-size:15px}.topActions{gap:2px}
+.app .nav button{width:20%}.app .nav [data-page=archive]{display:none}
+.nav button .label{font-size:12px}.nav button .ico{font-size:20px}
+.quick{gap:7px}.quick button{font-size:13px;gap:6px;flex-direction:column;padding:12px 1px}
+#overlay .dict{position:fixed!important;bottom:0!important;top:auto!important;left:0!important;width:100%;border-radius:18px 18px 0 0;max-height:74dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#home .stats{grid-template-columns:repeat(4,1fr);gap:6px}
+#home .stat{padding:12px 2px;text-align:center}.stat strong{font-size:23px}.stat label{font-size:11px}
+#home .hero{display:flex;flex-direction:row;align-items:center;gap:10px;padding:18px 14px}
+#home .hero h2{font:600 17px/1.4 "Microsoft YaHei";margin-bottom:5px}
+#home .hero p{font-size:12px;line-height:1.6}
+#home .hero button{padding:11px;white-space:nowrap;font-size:13px}
+#query{padding:0 6px;font-size:16px}#findForm button{padding:12px 16px}
+#home h1{font-size:25px}.section-head h2{font-size:18px}
+#scan{padding:12px}
+#reader .readingTools{flex-wrap:wrap}
+}
+@media(max-width:420px){#home .section-head .text-button{padding:0 2px;font-size:12px}.top .crumb{font-size:13px}.topActions .text-button{font-size:12px}#medals{grid-template-columns:1fr}}
+
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"></head><body>
+<div hidden id="storageWarning">浏览器存储不可用或已满，请立即<button onclick="backup()">导出完整备份</button></div><div class="app"><aside class="sidebar"><div class="brand"><img alt="" src="data:image/png;base64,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"><div>词间<small>WORDSPACE</small></div></div><div class="nav-label">学习空间</div><nav class="nav"><button class="active" data-page="home"><span class="ico">⌂</span><span class="label">首页</span></button><button data-page="import"><span class="ico">＋</span><span class="label">导入</span></button><button data-page="library"><span class="ico">▥</span><span class="label">试卷库</span></button><button data-page="words"><span class="ico">▤</span><span class="label">词本</span></button><button data-page="review"><span class="ico">✳</span><span class="label">复习</span></button><button data-page="archive" aria-label="真题例句"><span class="ico">▥</span><span class="label">真题例句</span></button></nav><div class="side-bottom">每天积累一点点<br><strong>词汇会记得更牢。</strong></div></aside><main>
+<header class="top"><div class="crumb">词间　/　<span id="crumb">首页</span></div><div class="topActions"><button id="install" class="text-button">安装到桌面</button><button id="wallet">金币 <span id="coins">0</span></button></div></header>
+<div id="installHelp" hidden>用手机浏览器打开部署后的网址，在菜单中选择「安装应用」或「添加到主屏幕」。iPhone 请用 Safari 的分享菜单。<div id="offlineState">正在准备离线资源…</div></div>
+<dialog id="rewards"><button style="float:right" class="plain" onclick="this.closest('dialog').close()">关闭</button>
+<h2 id="walletTitle"></h2><p>每天第一次完成练习自动签到 +5，达成每日目标 +10。首次掌握一个词 +2，首次巩固一个错词 +3，连续练习七天 +50，每份试卷首次标记读完 +20。</p>
+<h3>兑换首页主题</h3><div id="themes"></div><h3>我的成就</h3><div id="medals"></div><h3>最近收支</h3><div id="ledger"></div></dialog>
+<div id="feedback" role="status" hidden></div>
+<section id="home" class="page active"><h1>今天想查什么词？</h1><div class="lookupBox">
+  <form id="findForm">
+    <input id="query" type="search" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="查词" placeholder="输入英文单词、短语或句子" required>
+    <button class="primary">查词</button>
+  </form>
+  <div id="recents"></div>
+  <div class="quick">
+    <button id="snap"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAACN0lEQVR4nO2cwXHDIBAAJY1LoY+0kRLdhvugl2TyyIwfiY0E6Ba0+8aS5pa7E4jxsoiIiIiIiIiIiIgcYF1gpM+Pr7Pvme8PTBy25aISqM8RPjMIQSBlDCJDBCKEmB3Rz2WGwFiJszCfWMMpz/GLGQIjRAhpVuYX94voJWYIjO3K2UHMEjMExnb17KBliRkCY511tR1JTbYf/qEi+og5VLKU0S9Ou4Uoo2+8dglRxjH2xK1YiDLqKI3fbWlA9BqCRO3E3UZf0NGoXWBWLQyV0T4urtRhNOkhEaSC9B8xg28zN8z0NH4UOUMISQ32y36vQReD7yGp8eYlfT2FFpI6BY8sBSskdQ4aVQqyh6TCYNUuwn7G0HoKTkh6E8jSAD6Pe3VNmpRtRhl7f0cqX9vsMkaTghHyityopJBKE1rImbvJGXLcBy3k7BmdwZmCFnJFwoUQygTpecKFRJWVDC1bWCFXRSEwFAJDITAUAkMhMLBC0kU/UIULoa0HcvDzhAuRgYQkDznEcOaWeIIfHEdnSGsp1EaOFNL7E2vq/Il4OiE9paRBZCCPAeX7Y313bOd5bMm4d/dbQOCElEhpVcZoMnAl6xk/UAHJHnLgkU88BkQA2UP+C2JNz6CLGErI3gPUf40fhaGEjB7sod+yropCZhIywmZdBDVx2WY4MU6idnu/SVNXSkDJmvWt5ixK47erhyjlGHvitrupK6VvvA69ZSmlX5z8I+UOOGFFRERERERERERERBYS3wXXKVRNk/bsAAAAAElFTkSuQmCC">拍照查词</button>
+    <button id="album"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAACfElEQVR4nO2dy20DMQxEN0JKUR9pIyWmjfTBXpJLAgSB7fVKQ3Ikzrv4YGDX4lt9TIn2cQghhBBCCCGEEEIIsQYvyIv197evoyj28QmJJeQilUWgxbRjEsnAxmNKiGTg4zIsRDJ84jMkRDL84vR6kK42VgL5gDbkzSvKOGv3VVnTq6zqMtDthwkRGCSEDPikvgL9zrjOMOyWEtJPJtjf9zPFlBmy+oXVTub3rBJC+kCAs6RsL6RPBDZDyvZCVmNrIR3whEf3kq2FrIiEkCEhZEgIGRJCxtZCDJACiU6jbC1kRbYXYhNPeEaScXsho4HNyviWEHI1wJnp91L7IfYTaG1QkWEEO4NLDFn9XyKv4oE8GiG/we93XqvQVugZvZCUdCHPBrsXkZIq5GqQewEpaUJGzwj3zaU0VhlWVEpj7hlWUEpjH6asmJQwITN1JVZISogQRJGPEUiJuI+7EGTFlQVL+XvNqMyBqxCP8jcLkvJIgKcUNyGetYjmLOWZ1I2XFBchEYWh5iTlatkCWgxcSGSVroGljAY3tSyarWTaQFJmPztKCkxIZv26TUqZTeUsteyNaogNSDmbA26lcrzb03bau7YLUs56zqNrebar7XaQwJ6QctYrnvnsXu1rO57qsME5BZk5oBGSLSM6uOgVWNtRBjJxGS1l+18DsonUfsZ90k+dRGADm18R9y8r5NYXPNYeXUbICjLKCVkBCSFDQsiQEDIkhAwJIUNCyJAQMiSEDAkhQ0LICDl1UoGedQyI4RQ6G8htYfhPa1SVkjpkMaevmRiJ0/AcIik+8Zma1CUFH5fpVZakYOOh/8IFoQdTCCGEEEIIIYQQ4vDmG+ZqiLNTI/l6AAAAAElFTkSuQmCC">图片识别</button>
+    <button onclick="go('import')"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAABwElEQVR4nO3cQU7DMBBA0TDiKHMPrsERuQb38F1gAwuQ2qZtYv+x/9sgJCol82uaxIhtkyRJkiSpsnx/+7r2fTWxFZY/w7/0taKXrajcMfT28Vnu/EqukNy5AiqulHJB8s4hV4tSKkg+ONxKUcoEySeHWiVKiSB50DArRMEHyYOHSI+CDpInDY8cBRskTx4aNUrMetPXdtwUEqPEzHfgrWAUXJCjH4dUe3yCCpI33q2PDvfW60irJGaPUS1KrBCjUpThQQhDIB1PrLan0eBXXrHiBlMDR4lVd/saNEqsGIMcJVaNQY0SK8cgRonVY9CinB6kQgxSlNODHPGYvKfRx9vlV9alk6DFIBxvtw/1/ydDjTH6eLte9v6eFD3GyOPtfmNYJcao4x3+tFd/GQTGIDAGgTEIjEFgDAJjEBiDwBgExiAwBoExCIxBYAwCYxAYg8AYBOZ1zw9d+1ukaluyPTwzL1cIjEFgDAJjEBiDVLzKomoTXuG5QmAMAmMQGIPAGATGIDAGgTEIjEFgDAJjEBiDwBgExiAwBpltP2T0f/GcjSsExiAwBoG5e0/az4xz9/5dITAGkSRJkiRJkqRtAt8/INOHxr7ggwAAAABJRU5ErkJggg==">导入试卷</button>
+    <button onclick="go('archive')"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAABcklEQVR4nO3d23HCMAAAQceTUugjbaTEtJE+3EtSQiZGgjPa/ceDdQh5ZB7bBgAA8FhvIw92+/z42RZzfH0PHcMhB1sxxKwwdx1EiPFh9rMPFGPOuJwOwhyngpgd88bnfYtfdZTNeGHuI5/ESjH+Ot+zsYatIavFmHXeFvUYQWIEiREkRpAYQWIEiREkRpCY4XtZV9+YPJ6842CGxAgSI0iMIDGCrH6V9eyrmDozJEaQGEFiBIkRJEaQGEFiBIkRJEaQGEFiBIkRJMY99dhutBkSI0iMIDGCxAgS4556jBkSI0iMIDGCxAgSI0iMIDGCxAgSI0iMIDGCxAgS87L31I+LflPLDIkRJEaQGEFiBIlxTz3GDIkRJEaQGEFiBIkRJEaQGEFiBIkRJEaQGEFeNUj9J8RnGX3ee+Gv4q7qNuEvBIdvv68WJfGWddVPdDzKPeNjUY85HcQsmTMuQ956rBvbsBfo0LVgxTCH9RQAALZ/+gVEo1VChC5QGAAAAABJRU5ErkJggg==">真题例句</button>
+  </div>
+  <input type="file" accept="image/*" capture="environment" id="shoot" hidden>
+  <input type="file" accept="image/*" id="photos" hidden>
+  <section id="scan" hidden>
+    <div class="section-head"><b>识别英文</b><button class="text-button" id="discard">关闭</button></div>
+    <p class="scanHelp">拖动框选文字，或直接识别整张图片。识别在本机完成。</p>
+    <canvas id="photo"></canvas>
+    <div class="toolbar"><button class="secondary" id="whole">选取整图</button><button id="scanGo" class="primary">开始识别</button></div>
+    <p id="scanStatus" role="status"></p>
+    <div id="verifyText" hidden>
+      <label for="correct">校对识别结果</label>
+      <textarea id="correct" class="search"></textarea>
+      <div class="toolbar"><button class="primary" id="scanRead">进入阅读</button><button class="secondary" id="scanLookup">查选中文字</button></div>
+      <div class="section-head"><b>选择要收藏的词</b><button id="selectAll" class="text-button">全选</button></div>
+      <div id="chips"></div>
+      <button id="saveSelected" class="primary">加入词本</button>
+    </div>
+  </section>
+</div>
+<div class="hero"><div><h2>今天的复习已经准备好了</h2><p id="heroText">把试卷里的生词收进词本，开始你的第一轮记忆训练。</p></div><button onclick="go('review')">开始今日复习　→</button></div><div class="stats"><div class="stat"><label>词本收录</label><strong id="statWords">0</strong><small>持续积累中</small></div><div class="stat"><label>待复习</label><strong id="statDue">0</strong><small>今天记得回来看看</small></div><div class="stat"><label>待巩固错词</label><strong id="statKnown">0</strong><small>连续答对两次后移出</small></div><div class="stat"><label>连续学习</label><strong id="statStreak">0 天</strong><small>按实际练习日期统计</small></div></div><div class="section-head"><h2>学习记录</h2><button class="text-button" onclick="go('words')">查看词本 →</button><button class="text-button" onclick="setGoal()">调整每日目标</button></div><div class="two"><div class="card"><div class="card-title">复习进度</div><div class="progress-row"><span>今日已练</span><span id="weekLabel">0 / 20</span></div><div class="bar"><i id="weekBar" style="width:0%"></i></div><div style="height:20px"></div><div class="progress-row"><span>生词掌握率</span><span id="masterLabel">0%</span></div><div class="bar"><i id="masterBar" style="width:0%"></i></div></div><div class="card"><div class="card-title">近七天练习词数</div><div id="recentWords" class="empty">词本还是空的。导入一篇阅读，点选不熟悉的词开始积累。</div></div></div><div class="section-head"><h2>最近阅读</h2><button class="text-button" onclick="go('library')">全部试卷与备份 →</button></div><div id="latest"></div></section><section id="library" class="page">
+  <div class="section-head"><h1>我的试卷库</h1><button class="primary" onclick="go('import')">＋ 导入试卷</button></div>
+  <p class="sub">按最近阅读时间排序，自动保存正文、答案分界和阅读位置。</p>
+  <div id="libraryList"></div>
+  <div class="section-head"><h2>备份与迁移</h2></div>
+  <div class="card">
+    <p class="sub">学习数据保存在当前浏览器。换设备时，先导出完整备份，再在另一台设备上恢复。</p>
+    <div class="toolbar"><button class="secondary" id="exportAll" onclick="backup()">导出完整备份</button><button class="secondary" onclick="document.getElementById('restore').click()">恢复备份</button>
+    <input hidden id="restore" type="file" accept=".json"><button class="text-button" onclick="exportList(false)">导出词本 CSV</button><button class="text-button" onclick="exportList(true)">导出 Anki 文本</button></div>
+    <div role="status" id="backupStatus"></div>
+  </div>
+</section>
+
+<section id="import" class="page"><h1>把试卷变成词汇练习</h1><div class="sub">导入后自动打开阅读页，点击单词查义，拖选短语收藏。</div><div id="uploadBox" class="upload"><div class="upicon">↥</div><h3>拖入一份四六级试卷</h3><p>DOC、DOCX、TXT、MD 可离线导入。文字版 PDF 需联网加载解析器。</p><button onclick="document.getElementById('fileInput').click()">选择文件</button><input id="fileInput" type="file" accept=".pdf,.txt,.doc,.docx,.md"><div class="notice" id="fileStatus" role="status"></div></div><div class="section-head"><h2>或粘贴文章内容</h2><button class="text-button" onclick="loadSample()">试试带答案的示例</button></div><textarea id="pasteText" class="search" style="max-width:none;min-height:130px;resize:vertical;line-height:1.7" placeholder="粘贴阅读理解、听力原文或其他英语材料……"></textarea><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="primary" onclick="usePasted()">开始圈词　→</button></div><button id="resume" class="secondary" hidden onclick="continueCurrent()">继续阅读当前试卷 →</button>
+</section>
+<section id="words" class="page"><h1>我的词本</h1><div class="sub">收进来的每个词，都会按记忆节奏再次出现。</div><div class="section-head"><div class="toolbar"><input id="wordSearch" class="search" placeholder="搜索单词或释义…" oninput="renderWords()"></div><button class="primary" onclick="go('review')">开始复习　→</button></div><div class="table"><div class="table-head"><span>单词</span><span>释义</span><span>记忆状态</span><span>下次复习</span></div><div id="wordRows"></div></div><div id="wordEmpty" class="empty" style="padding:24px;text-align:center;display:none">词本暂时为空。导入试卷后点击生词，把它们收进来。</div></section>
+<section id="review" class="page"><h1>记忆训练</h1><div class="sub">用主动回忆加深记忆，不确定的词会更快回来。</div><div id="reviewStart" class="review-box"><div class="toolbar" id="scopes"><button data-scope="due">今日复习</button><button data-scope="miss">错词强化</button><button data-scope="all">自由复习</button></div><select id="paperScope" aria-label="按卷练习"></select>
+<p class="notice" id="reviewCount">词本里的单词会以卡片和选择题的方式出现。</p><div class="review-actions"><button class="primary" onclick="startReview('flash')">闪卡复习</button><button class="secondary" onclick="startReview('quiz')">选择练习</button><button class="secondary" onclick="startReview('write')">默写板</button><button class="secondary" onclick="startReview('cloze')">原句挖空</button><button class="secondary" onclick="startReview('listen')">听音拼写</button></div><p class="notice">错词会在本轮重练，连续答对两次后移出错词。听写使用浏览器英语朗读。</p></div><div id="reviewCard" class="review-box" style="display:none"></div></section>
+<section id="archive" class="page"><h1>真题例句</h1>
+<div class="sub">2017—2026 年 · 四级、六级、考研英语一和英语二<br>收录真题词书中的例句片段，四六级截至 2026 年 6 月。匹配数按片段统计。</div>
+<div class="card"><input class="search" id="archiveSearch" aria-label="搜索真题例句" placeholder="输入单词或短语，如 cover、take into account"><div id="archiveBody"></div></div></section></main></div><div id="overlay"></div><div id="reader" hidden>
+  <header class="readingBar">
+    <button class="plain" onclick="exitReader()">← 返回</button>
+    <button class="plain" id="tocToggle" aria-controls="outline">目录</button>
+    <strong id="docTitle"></strong>
+    <div id="readerTabs">
+      <button onclick="showReaderPart('question')">试题</button>
+      <button onclick="showReaderPart('answer')">答案与解析</button>
+    </div>
+    <div class="readingTools"><details id="fontSettings"><summary>排版</summary><div><label>字号<input id="size" type="range" min="15" max="30" value="20"></label><label>行距<input id="spacing" type="range" min="14" max="26" value="19"></label><select id="theme" aria-label="阅读配色"><option value="">日间</option><option value="warm">护眼</option><option value="night">夜间</option></select></div></details>
+      <button class="plain" id="translate" aria-pressed="false" title="按需向 MyMemory 发送可见英文段落">显示译文</button>
+      <button class="plain" id="full" onclick="toggleFull()">全屏</button>
+      <button class="primary" onclick="exitReader();go('words')">词本 <span id="total"></span></button>
+    </div>
+  </header>
+  <div id="readingFrame">
+  <button id="dismissContents" aria-label="收起目录"></button>
+  <aside id="contents"><h3>阅读目录</h3><nav id="outline" aria-label="阅读目录"></nav></aside>
+  <div id="readingScroll">
+    <div id="spread">
+      <div id="readerInfo">
+        <span id="answerNotice"></span>
+        <button class="text-button" onclick="manualSplit()">调整答案分界</button>
+        <button id="merge" class="text-button" onclick="mergeParts()">合并全文</button>
+      </div>
+      <div id="readerTip">点击单词查义，点金色下划线查看搭配，也可拖选短语。开启译文后，可见英文段落将发送给 MyMemory 翻译。</div>
+      <div class="heads"><span>英文原文</span><span class="zh">中文译文 · 机器翻译</span></div>
+      <article id="paper"></article><button class="secondary" id="finishReading">标记为已读完</button>
+    </div>
+  </div>
+  <div id="readerOverlay"></div>
+  </div>
+  <div id="readProgress"></div>
+  <button id="selectionButton" class="primary" hidden>查询所选短语</button>
+
+</div>
+
+<script defer src="./senseData.js"></script>
+<!-- KyleBing/english-vocabulary
+BSD 3-Clause License
+
+Copyright (c) 2022-2026, KyleBing
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+ECDICT
+MIT License
+
+Copyright (c) 2025 Linwei
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+JSZip is dual licensed. At your choice you may use it under the MIT license *or* the GPLv3
+license.
+
+The MIT License
+===============
+
+Copyright (c) 2009-2016 Stuart Knightley, David Duponchel, Franz Buchinger, António Afonso
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+-->
+<script defer src="./recentData.js"></script>
+<script defer src="./word-binary.js"></script>
+<script defer src="./word-zip.js"></script>
+<script defer src="./lex.js"></script>
+<script defer src="./app.js"></script></body></html>

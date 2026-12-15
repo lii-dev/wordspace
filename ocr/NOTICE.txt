@@ -1,0 +1,1 @@
+Tesseract.js 5.1.1, Tesseract.js-core 5.1.1 and eng traineddata (tessdata_fast). Apache License 2.0, see tesseract.js-core-license.txt. https://github.com/naptha/tesseract.js and https://github.com/tesseract-ocr/tessdata_fast
