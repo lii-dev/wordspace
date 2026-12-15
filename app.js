@@ -1648,17 +1648,115 @@ $('#scanLookup').onclick=()=>{
   const area=$('#correct')
   runQuery(area.value.slice(area.selectionStart,area.selectionEnd)||area.value)
 }
-let installEvent
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
-$('#install').onclick=async()=>{
-  if(installEvent){await installEvent.prompt();installEvent=null}
-  else $('#installHelp').hidden=!$('#installHelp').hidden
+function setupInstallation(){
+  const button=$('#install')
+  const panel=$('#installHelp')
+  const address=$('#siteAddress')
+  const offline=$('#offlineState')
+  const hosted=['http:','https:'].includes(location.protocol)
+  const hasManifest=!!document.querySelector('link[rel="manifest"]')
+  const siteReady=hosted && hasManifest && window.isSecureContext
+  const ua=navigator.userAgent
+  const ios=/iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)
+  const embedded=/MicroMessenger|\bQQ\/|; wv\b|Weibo|DingTalk|FBAN|Instagram/i.test(ua)
+  const android=/Android/i.test(ua)
+  const displayMode=matchMedia('(display-mode: standalone)')
+  let installed=false
+  let prompting=false
+  let outcome=''
+
+  function expand(open){
+    panel.hidden=!open
+    button.setAttribute('aria-expanded',String(open))
+  }
+  function explain(title,hint,showLink=false){
+    $('#installTitle').textContent=title
+    $('#installHint').textContent=hint
+    $('#installLink').hidden=!showLink
+    $('#copyStatus').textContent=''
+    if(showLink)address.value=new URL('./',location.href).href
+  }
+  function renderInstall(){
+    button.hidden=installed || displayMode.matches || !!navigator.standalone
+    if(button.hidden){
+      expand(false)
+      return
+    }
+    button.disabled=prompting
+    button.textContent='安装说明'
+    if(!hosted)return explain('当前打开的是本地文件','请先把完整的词间部署包解压并发布到 GitHub Pages，再用手机浏览器打开发布后的 https:// 网址。')
+    if(!hasManifest)return explain('当前是单文件版','请用完整部署包发布网站，再打开包含安装配置的首页。')
+    if(!siteReady)return explain('安装需要安全连接','请打开以 https:// 开头的词间网站。')
+    if(window.wordspacePrompt){
+      button.textContent='立即安装'
+      return explain('现在可以安装了','点页面顶部的「立即安装」，再按系统提示确认。')
+    }
+    if(outcome==='accepted')return explain('已确认安装','请稍后在手机桌面或应用列表中查找「词间」。')
+    if(outcome==='dismissed')return explain('已取消安装','浏览器再次允许安装时，页面顶部会显示「立即安装」。')
+    if(outcome==='error')return explain('安装窗口打开失败','请在浏览器中重新打开下方网址，再查看安装状态。',true)
+    if(embedded)return explain('请用手机浏览器打开','复制下方网址，打开 '+(ios?'Safari':'Chrome')+'，粘贴到地址栏并访问。',true)
+    if(ios)return explain('添加到 iPhone 或 iPad 主屏幕','用 Safari 打开下方网址，点分享按钮（方框向上箭头），选择「添加到主屏幕」，再点「添加」。',true)
+    if(android && (!/Chrome\//.test(ua) || /SamsungBrowser|UCBrowser|MiuiBrowser|HeyTapBrowser|HuaweiBrowser|MQQBrowser|VivoBrowser|OPR\//i.test(ua))){
+      return explain('当前浏览器暂未提供安装入口','复制下方网址，粘贴到 Chrome 地址栏打开。支持安装时，页面顶部会出现「立即安装」。',true)
+    }
+    explain('浏览器暂未提供安装入口','先在应用列表里搜一下「词间」。如果还没安装，可以继续使用网页版。浏览器允许安装时，页面顶部会显示「立即安装」。',true)
+  }
+  $('#closeInstall').onclick=()=>{expand(false);button.focus()}
+  address.onclick=()=>address.select()
+  $('#copySite').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(address.value)
+      $('#copyStatus').textContent='网址已复制'
+    }catch{
+      address.focus()
+      address.select()
+      $('#copyStatus').textContent='请长按上方网址，选择「复制」。'
+    }
+  }
+  window.addEventListener('wordspace-prompt-ready',()=>{
+    outcome=''
+    renderInstall()
+  })
+  window.addEventListener('appinstalled',()=>{
+    installed=true
+    window.wordspacePrompt=null
+    renderInstall()
+    toast('词间已安装')
+  })
+  displayMode.addEventListener?.('change',renderInstall)
+  button.onclick=async()=>{
+    const request=window.wordspacePrompt
+    if(!siteReady || !request){
+      expand(panel.hidden)
+      return
+    }
+    window.wordspacePrompt=null
+    prompting=true
+    button.disabled=true
+    try{
+      const result=await request.prompt()
+      const choice=result || await request.userChoice
+      outcome=choice.outcome
+    }catch{
+      outcome='error'
+    }finally{
+      prompting=false
+      expand(true)
+      renderInstall()
+    }
+  }
+  renderInstall()
+  if(!siteReady){
+    offline.textContent=''
+  }else if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
+      offline.textContent='离线资源已准备好'
+    }).catch(()=>offline.textContent='离线缓存失败，可刷新重试')
+  }else{
+    offline.textContent='当前浏览器无法启用离线缓存'
+  }
 }
-if(location.protocol!=='file:'&&'serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
-    $('#offlineState').textContent='离线资源已准备好'
-  }).catch(()=>$('#offlineState').textContent='离线缓存失败，可刷新重试')
-}else $('#offlineState').textContent='本地版 · 安装到桌面需打开 HTTPS 站点'
+setupInstallation()
 
 
 migrate()
